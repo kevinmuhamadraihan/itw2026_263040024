@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Z-Gamer | FPS Streamer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f1f5f9;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      background: linear-gradient(to right, #f59e0b, #fbbf24);
+      color: #0f172a;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgb(0 0 0 / 0.3);
+      text-shadow: 1px 1px 2px rgb(0 0 0 / 0.4);
+    }
+
+    .navbar {
+      background-color: #1e293b;
+      padding: 15px 50px;
+      border-bottom: 2px solid #334155;
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+
+    .navbar .nav-logo {
+      float: left;
+      color: #3b82f6;
+      font-size: 24px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .navbar .nav-menu {
+      float: right;
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 25px;
+    }
+
+    .navbar .nav-menu li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #3b82f6;
+      transition: width 0.3s;
+    }
+
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    main .bio {
+      background-color: #1e293b;
+      padding: 35px;
+      border-radius: 16px;
+      margin-bottom: 50px;
+      border: 1px solid #334155;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    }
+
+    main .bio img {
+      float: left;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      margin-right: 20px;
+      margin-bottom: 5px;
+    }
+
+    main .bio h2 {
+      margin-bottom: 15px;
+      font-size: 32px;
+      background: linear-gradient(to right, #3b82f6, #ec4899);
+      background-clip: text;
+      color: transparent;
+    }
+
+    main .bio p {
+      margin-bottom: 15px;
+    }
+
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 6px solid white;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgb(0 0 0 / 0.5);
+      overflow: hidden;
+      position: relative;
+    }
+
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      display: block;
+      max-width: 600px;
+    }
+
+    main .card-container .profile-wrapper .badge {
+      background-color: #ef4444;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+    }
+
+    main .schedule {
+      background-color: #0f172a;
+      padding: 30px;
+      border: 1px dashed #3b82f6;
+      margin-bottom: 60px;
+      border-radius: 12px;
+    }
+
+    :is(.schedule, .gallery) h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+    }
+
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    main .schedule ul li:nth-child(even) {
+      background-color: rgb(59 130 246 / 0.1);
+      border-radius: 6px;
+    }
+
+    main .schedule ul li:hover {
+      transform: scale(1.02);
+      color: #60a5fa;
+    }
+
+    main .schedule ul li b {
+      color: #3b82f6;
+    }
+
+    main .gallery {
+      text-align: center;
+    }
+
+    main .gallery h3 {
+      text-align: left;
+      margin-bottom: 30px;
+      border-left: 6px solid #3b82f6;
+      padding-left: 15px;
+    }
+
+    main .gallery .video-item {
+      display: inline-block;
+      width: 23%;
+      margin: 1%;
+      background-color: #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #334155;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    main .gallery .video-item:hover {
+      box-shadow: 0 10px 20px rgb(59 130 246 / 0.3);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.5;
+      filter: grayscale(80%);
+    }
+
+    main .gallery .video-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+
+    main .gallery .video-item .video-info h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    main .gallery .video-item .video-info p {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .chat-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      background-color: #3b82f6;
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 32px;
+      text-align: center;
+      line-height: 70px;
+      box-shadow: 0 15px 30px rgb(0 0 0 / 0.4);
+      transition: 0.3s;
+    }
+
+    .chat-btn:hover {
+      background-color: #2563eb;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Promo Banner -->
+  <div class="top-banner">
+    🎮 VIDEO TERBARU DAN VIRAL WINDAH BASUDARA ADA DI SINI! | Jangan lupa follow & subscribe untuk update konten
+    terbaru!
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">WINDAH BASUDARA</a>
+    <ul class="nav-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- About Section -->
+    <section class="bio">
+      <img
+        src="https://yt3.googleusercontent.com/19qx7gmMnseGSF-EWNZ1jMilhC_M8WpYuUkRcVsfqhdziMy6ALu-Vr6eAN2uKEYgntvvgxmJCg=s160-c-k-c0x00ffffff-no-rj"
+        alt="Windah Basudara Profile" class="bio-img">
+      <h2>The Legend of Windah Basudara</h2>
+      <p>Halo semuanya! Perkenalkan, nama saya Brando Franco Windah, tetapi kalian mungkin lebih mengenal saya dengan
+        nama Windah Basudara.
+        Saya adalah seorang YouTuber dan kreator konten gaming asal Indonesia. Saya dikenal melalui konten bermain game,
+        live streaming, serta berbagai hiburan yang saya hadirkan untuk para penonton di YouTube.Bagi saya, bermain game
+        bukan hanya sekadar hobi, tetapi juga menjadi cara untuk menghibur banyak orang dan
+        membangun komunitas bersama para penonton.</p>
+      Perjalanan
+      <p>Perjalanan saya sebagai seorang kreator konten tidak langsung berjalan mudah. Saya memulai karier di YouTube
+        dengan membuat video gameplay dan membagikan pengalaman bermain berbagai macam game.
+        Pada awalnya, saya belum memiliki banyak penonton. Namun, saya terus mencoba mengembangkan konten, mencari ciri
+        khas, dan membangun hubungan dengan orang-orang yang menonton video saya.
+        Saya percaya bahwa konsistensi dan keberanian untuk terus berkarya merupakan bagian penting dalam perjalanan
+        saya.</p>
+    </section>
+
+    <!-- Profile Status -->
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        <img src="https://th.bing.com/th/id/OIP._K6gO-3x1sLlFDoOTFBBmwHaEa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+          alt="Main Profile Display">
+      </figure>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="schedule">
+      <h3>🔥 Viral Video Category</h3>
+      <ul>
+        <li>Horor: <b>GAME HOROR CHINA!</b> (3,8M Views)</li>
+        <li>Action/Adventure: <b>MANUSIA KERA SUN WUKONG!</b> (2,8M Views)</li>
+        <li>Simulator/Comedy: <b>AKU BUKA MALL IMPIAN KU!</b> (2,3M Views)</li>
+        <li>Story/Ending: <b>PANGKAS RAMBUT ASGAR</b> (3,8M Views)</li>
+      </ul>
+    </section>
+
+    <!-- Highlights Gallery -->
+    <section class="gallery">
+      <h3>Highlights</h3>
+
+      <figure class="video-item">
+        <img src="https://th.bing.com/th?id=OIF.rPQTafLHVz%2bh11Ohhtq6xQ&r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Clip 1">
+        <figcaption class="video-info">
+          <h4>GTA VI SIAP TAMAT 100%.... GTA 6 GAMEPLAY #1</h4>
+          <p>16M Views • 11 Days ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://rblxstat.com/rbx/tr/180DAY-995f2bf450df6d3ec5685c1b9a15f54a/768/432/Image/Webp/noFilter"
+          alt="Clip 2">
+        <figcaption class="video-info">
+          <h4>SEHARUSNYA AKU TIDAK MAMPIR KE STUDIO...</h4>
+          <p>5.2M Views • 13 days ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://th.bing.com/th?id=OIF.zOG0wOQZnNYDKsr4a%2bGxww&r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Clip 3">
+        <figcaption class="video-info">
+          <h4>SEHARUSNYA AKU TIDAK MENGINAP DI RUMAH AYAM...</h4>
+          <p>1M Views • 1 day ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="https://malamsamaopah-wiki.wiki/media/optimized/d40d6d35651c12561800e1ff-480.webp" alt="Clip 4">
+        <figcaption class="video-info">
+          <h4>ADA ENDING RAHASIA BARU DI RUMAH OPAH...</h4>
+          <p>1,2M Views • 2 week ago</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- Chat Button -->
+  <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+
+</body>
+
+</html>
